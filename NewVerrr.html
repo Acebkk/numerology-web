@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Name Numerology</title>
+
+<style>
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:#fff;
+    width:100%;
+    max-width:460px;
+    padding:26px 26px 22px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    position:relative;
+    text-align:center;
+}
+
+.lang-toggle{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:#f1f1f1;
+    border-radius:999px;
+    padding:6px 12px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.25s;
+}
+
+.lang-toggle:hover{
+    transform:scale(1.08);
+}
+
+h1{
+    margin-top:10px;
+    margin-bottom:6px;
+    color:#5a4fcf;
+}
+
+p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.input-wrap{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+input{
+    width:100%;
+    max-width:360px;
+    padding:12px 14px;
+    font-size:16px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+button{
+    width:100%;
+    max-width:360px;
+    margin-top:14px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.result{
+    margin-top:22px;
+    padding:18px;
+    background:#f4f6ff;
+    border-radius:12px;
+    display:none;
+    animation:fade .35s ease;
+}
+
+.num{
+    font-size:40px;
+    font-weight:bold;
+    color:#5a4fcf;
+}
+
+.footer{
+    margin-top:18px;
+    font-size:13px;
+    color:#777;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="lang-toggle" onclick="toggleLang()" id="flag">EN</div>
+
+    <h1 id="title">🔮 Name Numerology</h1>
+    <p id="subtitle">Enter your name to discover your lucky number</p>
+
+    <div class="input-wrap">
+        <input id="name" placeholder="Enter your name (English only)">
+    </div>
+
+    <button onclick="calculate()" id="calcBtn">Calculate</button>
+
+    <div class="result" id="result">
+        <div id="totalText">Total Value:</div>
+        <div id="total"></div>
+
+        <div id="luckyText">Lucky Number:</div>
+        <div class="num" id="lucky"></div>
+
+        <div id="prediction"></div>
+    </div>
+
+    <div class="footer">Present By Kan Sathirapanya</div>
+</div>
+
+<script>
+let lang="en";
+
+document.getElementById("name").addEventListener("keydown",e=>{
+    if(e.key==="Enter") calculate();
+});
+
+function toggleLang(){
+    lang = lang==="en"?"th":"en";
+    updateUI();
+}
+
+function updateUI(){
+    if(lang==="en"){
+        title.innerText="🔮 Name Numerology";
+        subtitle.innerText="Enter your name to discover your lucky number";
+        calcBtn.innerText="Calculate";
+        totalText.innerText="Total Value:";
+        luckyText.innerText="Lucky Number:";
+        flag.innerText="EN";
+    }else{
+        title.innerText="🔮 โปรแกรมดูดวงเลขศาสตร์จากชื่อ";
+        subtitle.innerText="กรอกชื่อภาษาอังกฤษเพื่อทำนายดวง";
+        calcBtn.innerText="คำนวณ";
+        totalText.innerText="ผลรวม:";
+        luckyText.innerText="เลขนำโชค:";
+        flag.innerText="TH";
+    }
+}
+
+function getValue(c){
+    c=c.toUpperCase();
+    if("AJS".includes(c)) return 1;
+    if("BKT".includes(c)) return 2;
+    if("CLU".includes(c)) return 3;
+    if("DMV".includes(c)) return 4;
+    if("ENW".includes(c)) return 5;
+    if("FOX".includes(c)) return 6;
+    if("GPY".includes(c)) return 7;
+    if("HQZ".includes(c)) return 8;
+    if("IR".includes(c)) return 9;
+    return 0;
+}
+
+function reduce(n){
+    while(n>=10){
+        n=n.toString().split('').reduce((a,b)=>a+Number(b),0);
+    }
+    return n;
+}
+
+const EN={
+1:`You are a confident and independent person who naturally takes the role of a leader. You prefer making decisions on your own and often trust your own judgment. You usually have clear goals and strong determination, which helps you move forward even when facing challenges. You are not afraid of responsibility and often take initiative in both work and daily life. However, sometimes you may focus too much on your own ideas, so learning to listen to others and considering different perspectives can help you grow, improve relationships, and achieve better long-term success.`,
+
+2:`You are a gentle, thoughtful, and cooperative person who values harmony and relationships. You are sensitive to the feelings of others and often try to maintain peace in every situation. People feel comfortable talking to you because you are a good listener and understanding. You prefer working as part of a team rather than alone. However, you may sometimes hesitate when making decisions and avoid conflict too much. Building self-confidence and learning to express your true opinions can help you grow stronger and more balanced.`,
+
+3:`You are cheerful, creative, and expressive. You enjoy communication, sharing ideas, and connecting with people around you. Your positive energy often brightens the atmosphere and makes others feel relaxed and happy. You like learning new things and exploring creative activities such as art, music, writing, or design. However, you may sometimes lose focus easily or become distracted by too many interests. Setting clear goals and managing your time well can help you reach your full potential.`,
+
+4:`You are responsible, careful, and practical. You value stability, order, and structure in your life. You like to plan ahead and work systematically, which makes you reliable and trustworthy. People often depend on you because you take your duties seriously and do not give up easily. However, you may sometimes be too strict with yourself or overly cautious. Learning to relax, stay flexible, and accept change can help bring more balance and happiness into your life.`,
+
+5:`You are adaptable, curious, and full of energy. You enjoy freedom, new experiences, and exciting challenges. You dislike routine and often seek opportunities to learn and grow through change. You are good at adjusting to new situations and thinking quickly when unexpected events occur. However, you may sometimes change your interests too frequently or lose consistency. Having clear long-term goals and developing discipline can help you create steady progress and lasting success.`,
+
+6:`You are warm-hearted, caring, and supportive. You value family, friendship, and close relationships deeply. You enjoy helping others and often put the needs of people around you before your own. Your kindness and empathy make others feel safe and comfortable. However, you may sometimes give too much of yourself and forget to take care of your own emotional and physical well-being. Learning to set healthy boundaries and practice self-care will help you maintain balance and happiness.`,
+
+7:`You are thoughtful, analytical, and introspective. You enjoy deep thinking, learning, and understanding complex ideas. You prefer quiet time to reflect, study, and explore knowledge. You often seek truth and meaning in life rather than superficial success. However, you may sometimes overthink or isolate yourself too much. Sharing your thoughts with trusted people and staying socially connected can help reduce stress and improve emotional balance.`,
+
+8:`You are ambitious, determined, and goal-oriented. You care deeply about success, achievement, and personal growth. You are willing to work hard and overcome obstacles to reach your goals. You often show strong leadership and responsibility in work and life. However, you may sometimes push yourself too hard or become overly focused on material success. Finding balance between work, rest, and personal happiness is essential for long-term well-being.`,
+
+9:`You are compassionate, generous, and understanding. You have a broad perspective on life and care deeply about the well-being of others. You enjoy helping people and contributing to society in meaningful ways. You are often seen as kind-hearted and inspiring. However, you may sometimes give too much without expecting anything in return, which can lead to emotional exhaustion. Learning to protect your energy and set boundaries will help you stay strong and emotionally balanced.`};
+
+const TH={
+1:`คุณเป็นคนที่มีความมั่นใจในตนเองสูงและมีความเป็นผู้นำโดยธรรมชาติ ชอบตัดสินใจด้วยตนเองและเชื่อในวิจารณญาณของตัวเอง มักมีเป้าหมายที่ชัดเจนและมีความมุ่งมั่น ทำให้สามารถก้าวผ่านอุปสรรคต่าง ๆ ได้ดี คุณไม่กลัวความรับผิดชอบและมักเป็นผู้เริ่มต้นในการทำสิ่งใหม่ ๆ อย่างไรก็ตาม บางครั้งคุณอาจยึดความคิดของตนเองมากเกินไป การเปิดใจรับฟังความคิดเห็นจากผู้อื่นจะช่วยให้คุณพัฒนา ทั้งในด้านความสัมพันธ์และความสำเร็จในระยะยาว`,
+
+2:`คุณเป็นคนอ่อนโยน มีน้ำใจ และให้ความสำคัญกับความสัมพันธ์ คุณเข้าใจความรู้สึกของผู้อื่นได้ดีและพยายามรักษาความสงบในทุกสถานการณ์ คนรอบข้างมักรู้สึกสบายใจเมื่อได้พูดคุยกับคุณ เพราะคุณเป็นผู้ฟังที่ดีและเข้าอกเข้าใจผู้อื่น คุณชอบทำงานเป็นทีมมากกว่าลุยเดี่ยว อย่างไรก็ตาม บางครั้งคุณอาจลังเลในการตัดสินใจและหลีกเลี่ยงความขัดแย้งมากเกินไป การสร้างความมั่นใจในตนเองและกล้าแสดงออกจะช่วยให้คุณเติบโตได้มากขึ้น`,
+
+3:`คุณเป็นคนร่าเริง สดใส และมีความคิดสร้างสรรค์ ชอบการสื่อสาร การแบ่งปันไอเดีย และการพบปะผู้คน พลังบวกของคุณช่วยสร้างบรรยากาศที่ดีและทำให้คนรอบข้างรู้สึกมีความสุข คุณรักการเรียนรู้สิ่งใหม่และสนใจงานสร้างสรรค์ เช่น ศิลปะ ดนตรี การเขียน หรือการออกแบบ อย่างไรก็ตาม บางครั้งคุณอาจเสียสมาธิได้ง่ายหรือสนใจหลายอย่างพร้อมกัน การตั้งเป้าหมายที่ชัดเจนและบริหารเวลาให้ดีจะช่วยให้คุณดึงศักยภาพออกมาได้เต็มที่`,
+
+4:`คุณเป็นคนมีความรับผิดชอบสูง รอบคอบ และยึดหลักความเป็นจริง ให้ความสำคัญกับความมั่นคงและการวางแผน คุณชอบทำงานอย่างเป็นระบบ ทำให้ผู้อื่นสามารถไว้วางใจคุณได้ คุณไม่ยอมแพ้ง่าย ๆ และตั้งใจทำหน้าที่ของตนเองให้ดีที่สุด อย่างไรก็ตาม บางครั้งคุณอาจเคร่งเครียดหรือระมัดระวังมากเกินไป การเรียนรู้ที่จะผ่อนคลายและยืดหยุ่นกับการเปลี่ยนแปลงจะช่วยให้ชีวิตสมดุลและมีความสุขมากขึ้น`,
+
+5:`คุณเป็นคนรักอิสระ ปรับตัวเก่ง และมีพลังสูง ชอบประสบการณ์ใหม่ ๆ และความท้าทาย ไม่ชอบความจำเจ คุณสามารถปรับตัวเข้ากับสถานการณ์ต่าง ๆ ได้ดีและคิดแก้ปัญหาเฉพาะหน้าได้เก่ง อย่างไรก็ตาม บางครั้งคุณอาจเปลี่ยนความสนใจบ่อยหรือขาดความต่อเนื่อง การตั้งเป้าหมายระยะยาวและฝึกวินัยจะช่วยให้คุณสร้างความก้าวหน้าและความสำเร็จที่มั่นคง`,
+
+6:`คุณเป็นคนอบอุ่น ใจดี และชอบดูแลผู้อื่น ให้ความสำคัญกับครอบครัว มิตรภาพ และความสัมพันธ์ใกล้ชิด คุณมีความเห็นอกเห็นใจสูงและพร้อมช่วยเหลือคนรอบข้างเสมอ อย่างไรก็ตาม บางครั้งคุณอาจทุ่มเทให้ผู้อื่นมากจนลืมดูแลตัวเอง การรู้จักตั้งขอบเขตและใส่ใจสุขภาพกายใจของตนเองจะช่วยให้คุณมีความสมดุลและมีความสุขมากขึ้น`,
+
+7:`คุณเป็นคนช่างคิด วิเคราะห์เก่ง และรักการเรียนรู้ ชอบใช้เวลาคิดทบทวน ศึกษา และค้นคว้าความรู้เชิงลึก คุณมักมองหาความหมายที่แท้จริงของชีวิตมากกว่าความสำเร็จภายนอก อย่างไรก็ตาม บางครั้งคุณอาจคิดมากเกินไปหรือเก็บตัวจนขาดการสื่อสาร การเปิดใจพูดคุยกับคนที่ไว้ใจจะช่วยลดความเครียดและสร้างสมดุลทางอารมณ์`,
+
+8:`คุณเป็นคนมุ่งมั่น ตั้งใจจริง และมีเป้าหมายสูง ให้ความสำคัญกับความสำเร็จและการพัฒนาตนเอง คุณพร้อมทุ่มเทแรงกายแรงใจเพื่อไปให้ถึงเป้าหมาย และมักมีบทบาทความเป็นผู้นำในด้านการงาน อย่างไรก็ตาม บางครั้งคุณอาจกดดันตัวเองมากเกินไปหรือยึดติดกับความสำเร็จทางวัตถุ การหาสมดุลระหว่างงาน การพักผ่อน และความสุขส่วนตัวจะช่วยให้คุณมีชีวิตที่ยั่งยืน`,
+
+9:`คุณเป็นคนมีเมตตา ใจกว้าง และเข้าใจผู้อื่น มองโลกในมุมกว้างและใส่ใจสังคม คุณชอบช่วยเหลือผู้อื่นและสร้างประโยชน์ให้กับคนรอบตัว คุณมักถูกมองว่าเป็นคนอบอุ่นและสร้างแรงบันดาลใจ อย่างไรก็ตาม บางครั้งคุณอาจให้มากเกินไปจนเกิดความเหนื่อยล้าทางอารมณ์ การรู้จักปกป้องพลังใจของตนเองและตั้งขอบเขตที่เหมาะสมจะช่วยให้คุณเข้มแข็งและสมดุลมากขึ้น`};
+
+function calculate(){
+    const name=document.getElementById("name").value;
+    let sum=0;
+
+    for(let c of name){
+        if(/[a-zA-Z]/.test(c)) sum+=getValue(c);
+    }
+
+    if(sum===0){
+        alert(lang==="en"?"Please enter English letters only":"กรุณากรอกชื่อเป็นภาษาอังกฤษ");
+        return;
+    }
+
+    const lucky=reduce(sum);
+
+    total.innerText=sum;
+    document.getElementById("lucky").innerText=lucky;
+    prediction.innerText=lang==="en"?EN[lucky]:TH[lucky];
+
+    result.style.display="block";
+}
+</script>
+
+</body>
+</html>
